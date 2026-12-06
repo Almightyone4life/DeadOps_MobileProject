@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78947efba6e1607469497aa795946270, type: 3}
+  m_Name: WeaponData2_Bomb
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData2
+  _bombName: Bomb
+  _bombObject: {fileID: 2082692700224774709, guid: 6d21069e59b3b5c4bb42f5890c89a931, type: 3}
+  _bombDamage: 50
+  _bombCooldown: 1
