@@ -68,7 +68,7 @@ public class EnemySpawner : MonoBehaviour
         return _possibleEnemiesToSpawn[randomEnemyIndex];
     }
 
-    public void Spawn(Enemy enemyToSpawn, Vector2 position)
+    public void Spawn(Enemy enemyToSpawn, Vector3 position)
     {
         // spawn the enemy at position and rotate it to face the player
         Enemy newEnemy = Instantiate

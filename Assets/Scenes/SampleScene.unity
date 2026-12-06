@@ -782,6 +782,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 489098652}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &989932861
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 989932863}
+  - component: {fileID: 989932862}
+  m_Layer: 0
+  m_Name: EnemySpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &989932862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989932861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e562fe346822ee041a7d7783be3aa76c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  _playerCharacter: {fileID: 1109309610}
+  _possibleEnemiesToSpawn:
+  - {fileID: 1696446723388203314, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
+  _spawnRate: 1
+  _layersToTest:
+    serializedVersion: 2
+    m_Bits: 0
+  _spawnDistanceFromPlayer: 10
+  _timeBetweenSpawnRateChange: 5
+  _spawnRateReductionAmount: 0.1
+  _minSpawnRate: 0.2
+--- !u!4 &989932863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989932861}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.70538247, w: 0.70882696}
+  m_LocalPosition: {x: 4.03, y: -2.8, z: 10.16226}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -89.721}
 --- !u!1 &1109309601
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,6 +851,8 @@ GameObject:
   - component: {fileID: 1109309607}
   - component: {fileID: 1109309609}
   - component: {fileID: 1109309608}
+  - component: {fileID: 1109309611}
+  - component: {fileID: 1109309610}
   m_Layer: 0
   m_Name: PlayerObject
   m_TagString: Untagged
@@ -989,6 +1046,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   _moveSpeed: 5
   _dragSensitivity: 0.005
+--- !u!114 &1109309610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109309601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31fb49e55431d8440aca3b1e295515ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacter
+  _levelUpSFX: {fileID: 0}
+  _startingWeaponData: {fileID: 11400000, guid: b2041cf86f3989d41a2a2fd900842433, type: 2}
+  _bombWeaponData: {fileID: 0}
+--- !u!114 &1109309611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109309601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d03d3349f1fbee74fb73a89939a3d34e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _currentHealth: 100
+  _healthMax: 100
+  _hurtSFX: {fileID: 0}
+  _deathSFX: {fileID: 0}
+  _deathBurst: {fileID: 0}
+  OnKilled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1119723385
 GameObject:
   m_ObjectHideFlags: 0
@@ -1557,3 +1649,4 @@ SceneRoots:
   - {fileID: 1334599379}
   - {fileID: 1198301682}
   - {fileID: 1109309605}
+  - {fileID: 989932863}

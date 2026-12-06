@@ -1,21 +1,21 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(Collider))]
 
 public class DamageOnOverlap : MonoBehaviour
 {
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _damageFrequency = .2f;
-    private Collider2D _triggerCollider;
+    private Collider _triggerCollider;
 
     private void Awake()
     {
-        // ensure we have a Collider2D and that it's a trigger
-        _triggerCollider = GetComponent<Collider2D>();
+        // ensure we have a Collider and that it's a trigger
+        _triggerCollider = GetComponent<Collider>();
         _triggerCollider.isTrigger = true;
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter(Collider collision)
     {
         // more performant than GetComponent
         if (collision.TryGetComponent(out Health health))
