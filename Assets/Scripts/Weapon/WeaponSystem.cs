@@ -35,7 +35,7 @@ public class WeaponSystem : MonoBehaviour
     private float _rapidFireCooldown;
     private bool _rapidFireActive;
 
-    [SerializeField] private InputHandler _inputHandler;
+    [SerializeField] private InputBroadcaster _inputHandler;
 
     private float _bombCooldownTimer;
 
@@ -99,11 +99,6 @@ public class WeaponSystem : MonoBehaviour
             //get direction to target and normalize it
             _direction.Normalize();
             Debug.Log(target.gameObject.name);
-        }
-        if (_weaponFireSFX != null)
-        {
-            AudioSource audioSource = AudioHelper.PlayClip2D(_weaponFireSFX, 1);
-            audioSource.pitch = UnityEngine.Random.Range(.5f, 1);
         }
         Weapon1Fire?.Invoke();
         Projectile newProjectile = Instantiate
@@ -210,18 +205,6 @@ public class WeaponSystem : MonoBehaviour
         Debug.Log("Bomb spawned!");
 
         _bombCooldownTimer = _bombCooldown;
-    }
-
-    private void OnEnable()
-    {
-        if (_inputHandler != null)
-            _inputHandler.BombPressed += SpawnBomb;
-    }
-
-    private void OnDisable()
-    {
-        if (_inputHandler != null)
-            _inputHandler.BombPressed -= SpawnBomb;
     }
 }
 

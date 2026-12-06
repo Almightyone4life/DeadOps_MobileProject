@@ -74,23 +74,8 @@ public class PlayerCharacter : MonoBehaviour
         OnLeveledUp?.Invoke();
 
 
-        GetUpgrades();
     }
 
-    private void GetUpgrades()
-    {
-        List<IUpgrade> upgradeChoices = _gameController.GetUpgradeChoices(3);
-        foreach (IUpgrade upgrade in upgradeChoices)
-        {
-            Debug.Log("Choice: " + upgrade.ToString());
-        }
-
-        int randomIndex = UnityEngine.Random.Range(0, upgradeChoices.Count);
-        IUpgrade newUpgrade = upgradeChoices[randomIndex];
-        Debug.Log("Choice: " + newUpgrade.ToString());
-
-        newUpgrade.Upgrade(this);
-    }
 
     // Update is called once per frame
     void Update()
