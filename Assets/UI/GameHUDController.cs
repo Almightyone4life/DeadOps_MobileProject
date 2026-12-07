@@ -55,6 +55,7 @@ public class GameHUDController : MonoBehaviour
         // get labels in playerHUDvisual tree
         _elapsedTimeLabel = _playerHUDVisualTree.Q("ElapsedTimeLabel") as Label;
         _lvlLabel = _playerHUDVisualTree.Q("LvlLabel") as Label;
+        _points = _playerHUDVisualTree.Q("ScoreNumLabel") as Label;
         // get button sub objects
         _loseRetryButton = _loseMenuVisualTree.Q("RetryButton") as Button;
         _winRetryButton = _winMenuVisualTree.Q("RetryButton") as Button;
@@ -115,9 +116,9 @@ public class GameHUDController : MonoBehaviour
 
     public void AddPoints(int points)
     {
-        //_score = _score + points;
-        //_points.text = _score.ToString();
-        //Debug.Log(_points.text);
+        _score = _score + points;
+        //Debug.Log(_score.ToString());
+        _points.text = _score.ToString();
     }
 
     public void DisplayLoseMenu()
