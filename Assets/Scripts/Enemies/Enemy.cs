@@ -3,9 +3,12 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private float _moveSpeed = 1;
-    
+
+    public Transform _target;
     private PlayerCharacter _player;
-    private Rigidbody _rigidbody;
+    private Rigidbody2D _rigidbody2D;
+    private Vector3 direction;
+
 
     public void Initialize(PlayerCharacter player)
     {
@@ -13,7 +16,7 @@ public class Enemy : MonoBehaviour
     }
     private void Awake()
     {
-        _rigidbody = GetComponent<Rigidbody>();
+        _rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
     private void FixedUpdate()
@@ -22,15 +25,8 @@ public class Enemy : MonoBehaviour
     }
     private void MoveTowardsPlayer()
     {
-        if (_player == null) return;
-        // get direction from player
-        Vector2 direction = (_player.transform.position - transform.position).normalized;
-        direction.Normalize();
-        // calculate target position offset
-        // Vector2 offsetPos = direction * _moveSpeed * Time.deltaTime;
-        // add offset to current (local)
-        //_rigidbody.MovePosition(_rigidbody.position + (Vector3)offsetPos);
-        transform.position = Vector2.MoveTowards(transform.position, _player.transform.position, _moveSpeed * Time.deltaTime);
+        direction = (_player.transform.position - transform.position).normalized;
+        _rigidbody2D.linearVelocity = new Vector2(direction.x, direction.y);
     }
-    
+
 }
