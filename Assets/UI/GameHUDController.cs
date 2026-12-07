@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class GameHUDController : MonoBehaviour
@@ -12,7 +13,9 @@ public class GameHUDController : MonoBehaviour
     private VisualElement _winMenuVisualTree;
 
     private Button _loseRetryButton;
+    private Button _loseMainMenuButton;
     private Button _winRetryButton;
+    private Button _winMainMenuButton;
 
     private VisualElement _playerHUDVisualTree;
     private VisualElement _expBarFill;
@@ -59,13 +62,17 @@ public class GameHUDController : MonoBehaviour
         _currentZombCount = _playerHUDVisualTree.Q("ZombiesNumLabel") as Label;
         // get button sub objects
         _loseRetryButton = _loseMenuVisualTree.Q("RetryButton") as Button;
+        _loseMainMenuButton = _loseMenuVisualTree.Q("MainMenuButton") as Button;
         _winRetryButton = _winMenuVisualTree.Q("RetryButton") as Button;
+        _winMainMenuButton = _winMenuVisualTree.Q("MainMenuButton") as Button;
     }
 
     private void OnEnable()
     {
         _loseRetryButton.RegisterCallback<ClickEvent>(OnLoseRetryButtonClicked);
+        _loseMainMenuButton.RegisterCallback<ClickEvent>(OnLoseMainMenuButtonClicked);
         _winRetryButton.RegisterCallback<ClickEvent>(OnWinRetryButtonClicked);
+        _winMainMenuButton.RegisterCallback<ClickEvent>(OnWinMainMenuButtonClicked);
 
         _gameController.OnLose.AddListener(DisplayLoseMenu);
         _gameController.OnWin.AddListener(DisplayWinMenu);
@@ -77,6 +84,8 @@ public class GameHUDController : MonoBehaviour
     {
         _loseRetryButton.UnregisterCallback<ClickEvent>(OnLoseRetryButtonClicked);
         _winRetryButton.UnregisterCallback<ClickEvent>(OnWinRetryButtonClicked);
+        _loseMainMenuButton.UnregisterCallback<ClickEvent>(OnLoseMainMenuButtonClicked);
+        _winMainMenuButton.UnregisterCallback<ClickEvent>(OnWinMainMenuButtonClicked);
 
         _gameController.OnLose.RemoveListener(DisplayLoseMenu);
         _gameController.OnWin.RemoveListener(DisplayWinMenu);
@@ -140,6 +149,15 @@ public class GameHUDController : MonoBehaviour
         Debug.Log("Retry");
         _loseMenuVisualTree.style.display = DisplayStyle.None;
         _gameController.ReloadLevel();
+    }
+    private void OnLoseMainMenuButtonClicked(ClickEvent evt)
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    private void OnWinMainMenuButtonClicked(ClickEvent evt)
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 
     private void OnWinRetryButtonClicked(ClickEvent evt)
