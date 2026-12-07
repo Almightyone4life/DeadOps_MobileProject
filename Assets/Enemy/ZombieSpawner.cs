@@ -76,7 +76,7 @@ public class ZombieSpawner : MonoBehaviour
 
         if (hud != null)
         {
-            hud.UpdateZombieCount(_currentZombieCount, _maxZombies);
+            hud.UpdateZombieCount(_currentZombieCount);
         }
     }
 }

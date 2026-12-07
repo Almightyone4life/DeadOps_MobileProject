@@ -1626,6 +1626,7 @@ MonoBehaviour:
   _gameController: {fileID: 1198301681}
   _playerCharacter: {fileID: 1109309610}
   _playerHealth: {fileID: 1109309611}
+  _zombieSpawner: {fileID: 989932865}
 --- !u!114 &1509053501
 MonoBehaviour:
   m_ObjectHideFlags: 0

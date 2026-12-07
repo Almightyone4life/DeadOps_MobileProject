@@ -43,11 +43,11 @@ public class Zombie : Unit
     // Called when zombie health reaches zero.
     protected override void Die()
     {
+        
         if (_zombieSpawner != null)
         {
             _zombieSpawner.ZombieDied();
         }
-
         GameHUDController hud =
             FindFirstObjectByType<GameHUDController>();
 
@@ -55,7 +55,7 @@ public class Zombie : Unit
         {
             hud.AddPoints(_pointsOnDeath);
         }
-
+        
         Destroy(gameObject);
     }
 }

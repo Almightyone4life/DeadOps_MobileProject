@@ -6,6 +6,7 @@ public class GameHUDController : MonoBehaviour
     [SerializeField] private GameController _gameController;
     [SerializeField] private PlayerCharacter _playerCharacter;
     [SerializeField] private Health _playerHealth;
+    [SerializeField] private ZombieSpawner _zombieSpawner;
     private UIDocument _document;
     private VisualElement _loseMenuVisualTree;
     private VisualElement _winMenuVisualTree;
@@ -22,6 +23,8 @@ public class GameHUDController : MonoBehaviour
 
     private Label _currentZombCount;
     private Label _points;
+
+    private int _score;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -104,15 +107,17 @@ public class GameHUDController : MonoBehaviour
         _lvlLabel.text = _playerCharacter.LVL.ToString();
     }
 
-    public void UpdateZombieCount(int cur, int max)
+    public void UpdateZombieCount(int cur)
     {
-        Debug.Log("Current: " + cur + "/ " + max);
+        // Debug.Log("Zombies Alive: " + cur);
 
     }
 
     public void AddPoints(int points)
     {
-
+        //_score = _score + points;
+        //_points.text = _score.ToString();
+        //Debug.Log(_points.text);
     }
 
     public void DisplayLoseMenu()
@@ -145,7 +150,7 @@ public class GameHUDController : MonoBehaviour
     {
         // formula: 1/max * current is 0-1 value. *100 to convert to %
         float percentage = ((1 / expForLevelUp) * currentLevelEXP) * 100;
-        Debug.Log("Percentage: " + percentage);
+        //Debug.Log("Percentage: " + percentage);
         // set width as %
         _expBarFill.style.width = Length.Percent(percentage);
     }
@@ -154,7 +159,7 @@ public class GameHUDController : MonoBehaviour
     {
         // formula: 1/max * current is 0-1 value. *100 to convert to %
         float percentage = ((1 / maxHealth) * currentHealth) * 100;
-        Debug.Log("Percentage: " + percentage);
+        //Debug.Log("Percentage: " + percentage);
         // set width as %
         _healthBarFill.style.width = Length.Percent(percentage);
     }
