@@ -4,124 +4,34 @@ using UnityEngine.UIElements;
 public class GameHUDController : MonoBehaviour
 {
     [SerializeField] private GameController _gameController;
-
+    [SerializeField] private PlayerCharacter _playerCharacter;
+    [SerializeField] private Health _playerHealth;
     private UIDocument _document;
-
     private VisualElement _loseMenuVisualTree;
     private VisualElement _winMenuVisualTree;
-    private VisualElement _playerHUDVisualTree;
-
-    private VisualElement _expBarFill;
-    private VisualElement _healthBarFill;
 
     private Button _loseRetryButton;
     private Button _winRetryButton;
 
-    private Label _scoreLabel;
-    private Label _zombieCountLabel;
+    private VisualElement _playerHUDVisualTree;
+    private VisualElement _expBarFill;
+    private VisualElement _healthBarFill;
+
     private Label _elapsedTimeLabel;
     private Label _lvlLabel;
 
-    private int _score;
+    private Label _currentZombCount;
+    private Label _points;
 
-    private void Awake()
-    {
-        _document = GetComponent<UIDocument>();
-
-        if (_document == null)
-        {
-            Debug.LogError("GameHUDController: UIDocument is missing!");
-            return;
-        }
-
-        VisualElement root = _document.rootVisualElement;
-
-        // Get main UI elements
-        _loseMenuVisualTree = root.Q("LoseMenuVisualTree");
-        _winMenuVisualTree = root.Q("WinMenuVisualTree");
-        _playerHUDVisualTree = root.Q("PlayerHUDVisualTree");
-
-        // Check parent elements
-        if (_loseMenuVisualTree == null)
-            Debug.LogError("Missing LoseMenuVisualTree in UXML!");
-
-        if (_winMenuVisualTree == null)
-            Debug.LogError("Missing WinMenuVisualTree in UXML!");
-
-        if (_playerHUDVisualTree == null)
-        {
-            Debug.LogError("Missing PlayerHUDVisualTree in UXML!");
-            return;
-        }
-
-        // Get HUD elements
-        _expBarFill = _playerHUDVisualTree.Q("ExpBarFill");
-        _healthBarFill = _playerHUDVisualTree.Q("HealthBarFill");
-
-        _elapsedTimeLabel =
-            _playerHUDVisualTree.Q<Label>("ElapsedTimeLabel");
-
-        _lvlLabel =
-            _playerHUDVisualTree.Q<Label>("LvlLabel");
-
-        _scoreLabel =
-            _playerHUDVisualTree.Q<Label>("ScoreLabel");
-
-        _zombieCountLabel =
-            _playerHUDVisualTree.Q<Label>("ZombieCountLabel");
-
-        // Get menu buttons only if their parent exists
-        //if (_loseMenuVisualTree != null)
-        //    _loseRetryButton =
-         //       _loseMenuVisualTree.Q<Button>("RetryButton");
-
-        //if (_winMenuVisualTree != null)
-         //   _winRetryButton =
-          //      _winMenuVisualTree.Q<Button>("RetryButton");
-
-        // Check important HUD elements
-        if (_scoreLabel == null)
-            Debug.LogWarning("ScoreLabel was not found!");
-
-        if (_zombieCountLabel == null)
-            Debug.LogWarning("ZombieCountLabel was not found!");
-    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Start()
     {
+        // hide lose menu
         DisableAllDisplay();
-
         _playerHUDVisualTree.style.display = DisplayStyle.Flex;
-
-        UpdateScoreLabel();
-        UpdateZombieCount(0, 20);
-    }
-
-    private void OnEnable()
-    {
-        if (_loseRetryButton != null)
-            _loseRetryButton.RegisterCallback<ClickEvent>(
-                OnLoseRetryButtonClicked);
-
-        if (_winRetryButton != null)
-            _winRetryButton.RegisterCallback<ClickEvent>(
-                OnWinRetryButtonClicked);
-    }
-
-    private void OnDisable()
-    {
-        if (_loseRetryButton != null)
-            _loseRetryButton.UnregisterCallback<ClickEvent>(
-                OnLoseRetryButtonClicked);
-
-        if (_winRetryButton != null)
-            _winRetryButton.UnregisterCallback<ClickEvent>(
-                OnWinRetryButtonClicked);
-    }
-
-    private void Update()
-    {
-        UpdateLevelLabel();
+        //SetExpBarPercent(30, 100);
+        //SetHealthBarPercent(100, 100);
     }
 
     private void DisableAllDisplay()
@@ -129,77 +39,88 @@ public class GameHUDController : MonoBehaviour
         _loseMenuVisualTree.style.display = DisplayStyle.None;
         _winMenuVisualTree.style.display = DisplayStyle.None;
     }
-
-    // SCORE
-    public void AddPoints(int points)
+    private void Awake()
     {
-        _score += points;
-        UpdateScoreLabel();
+        _document = GetComponent<UIDocument>();
+        // get menu sub objects
+        _loseMenuVisualTree = _document.rootVisualElement.Q("LoseMenuVisualTree");
+        _winMenuVisualTree = _document.rootVisualElement.Q("WinMenuVisualTree");
+        _playerHUDVisualTree = _document.rootVisualElement.Q("PlayerHUDVisualTree");
+        // only search the playerHUDvisual tree
+        _expBarFill = _playerHUDVisualTree.Q("ExpBarFill");
+        _healthBarFill = _playerHUDVisualTree.Q("HealthBarFill");
+        // get labels in playerHUDvisual tree
+        _elapsedTimeLabel = _playerHUDVisualTree.Q("ElapsedTimeLabel") as Label;
+        _lvlLabel = _playerHUDVisualTree.Q("LvlLabel") as Label;
+        // get button sub objects
+        _loseRetryButton = _loseMenuVisualTree.Q("RetryButton") as Button;
+        _winRetryButton = _winMenuVisualTree.Q("RetryButton") as Button;
     }
 
-    private void UpdateScoreLabel()
+    private void OnEnable()
     {
-        if (_scoreLabel != null)
-        {
-            _scoreLabel.text = "SCORE: " + _score;
-        }
+        _loseRetryButton.RegisterCallback<ClickEvent>(OnLoseRetryButtonClicked);
+        _winRetryButton.RegisterCallback<ClickEvent>(OnWinRetryButtonClicked);
+
+        _gameController.OnLose.AddListener(DisplayLoseMenu);
+        _gameController.OnWin.AddListener(DisplayWinMenu);
+        _playerCharacter.OnEXPGained += SetExpBarPercent;
+        _playerHealth.OnHealthChanged += SetHealthBarPercent;
     }
 
-    // ZOMBIE COUNTER
-    public void UpdateZombieCount(int current, int maximum)
+    private void OnDisable()
     {
-        if (_zombieCountLabel != null)
-        {
-            _zombieCountLabel.text =
-                "ZOMBIES: " + current + " / " + maximum;
-        }
+        _loseRetryButton.UnregisterCallback<ClickEvent>(OnLoseRetryButtonClicked);
+        _winRetryButton.UnregisterCallback<ClickEvent>(OnWinRetryButtonClicked);
+
+        _gameController.OnLose.RemoveListener(DisplayLoseMenu);
+        _gameController.OnWin.RemoveListener(DisplayWinMenu);
+        _playerCharacter.OnEXPGained -= SetExpBarPercent;
+        _playerHealth.OnHealthChanged -= SetHealthBarPercent;
     }
 
-    // EXPERIENCE BAR
-    public void SetExpBarPercent(
-        float currentLevelEXP,
-        float expForLevelUp)
+    void Update()
     {
-        if (_expBarFill == null || expForLevelUp <= 0f)
-            return;
-
-        float percentage =
-            (currentLevelEXP / expForLevelUp) * 100f;
-
-        percentage = Mathf.Clamp(percentage, 0f, 100f);
-
-        _expBarFill.style.width = Length.Percent(percentage);
+        UpdateElapsedTimeLabel();
+        UpdateLevelLabel();
     }
 
-    // HEALTH BAR
-    public void SetHealthBarPercent(
-        float currentHealth,
-        float maxHealth)
+    private void UpdateElapsedTimeLabel()
     {
-        if (_healthBarFill == null || maxHealth <= 0f)
-            return;
 
-        float percentage =
-            (currentHealth / maxHealth) * 100f;
-
-        percentage = Mathf.Clamp(percentage, 0f, 100f);
-
-        _healthBarFill.style.width = Length.Percent(percentage);
+        // save local variable for calculations
+        float elaspedTime = _gameController.ElapsedTime;
+        // calculation mins and secs seperatly
+        int minutes = Mathf.FloorToInt(elaspedTime / 60) % 60;
+        int seconds = Mathf.FloorToInt(elaspedTime % 60);
+        // format string
+        string textElapsedTime = string.Format("{0:0}:{1:00}", minutes, seconds);
+        // update UI
+        _elapsedTimeLabel.text = textElapsedTime;
     }
 
     private void UpdateLevelLabel()
     {
-        // Connect player level system here later.
+        _lvlLabel.text = _playerCharacter.LVL.ToString();
     }
 
-    // LOSE MENU
+    public void UpdateZombieCount(int cur, int max)
+    {
+        Debug.Log("Current: " + cur + "/ " + max);
+
+    }
+
+    public void AddPoints(int points)
+    {
+
+    }
+
     public void DisplayLoseMenu()
     {
         _loseMenuVisualTree.style.display = DisplayStyle.Flex;
         _playerHUDVisualTree.style.display = DisplayStyle.None;
     }
 
-    // WIN MENU
     public void DisplayWinMenu()
     {
         _winMenuVisualTree.style.display = DisplayStyle.Flex;
@@ -209,18 +130,34 @@ public class GameHUDController : MonoBehaviour
     private void OnLoseRetryButtonClicked(ClickEvent evt)
     {
         Debug.Log("Retry");
-
         _loseMenuVisualTree.style.display = DisplayStyle.None;
-
-        // _gameController.ReloadLevel();
+        _gameController.ReloadLevel();
     }
 
     private void OnWinRetryButtonClicked(ClickEvent evt)
     {
         Debug.Log("Play Again");
-
         _winMenuVisualTree.style.display = DisplayStyle.None;
-
-        // _gameController.ReloadLevel();
+        _gameController.ReloadLevel();
     }
+
+    private void SetExpBarPercent(float currentLevelEXP, float expForLevelUp)
+    {
+        // formula: 1/max * current is 0-1 value. *100 to convert to %
+        float percentage = ((1 / expForLevelUp) * currentLevelEXP) * 100;
+        Debug.Log("Percentage: " + percentage);
+        // set width as %
+        _expBarFill.style.width = Length.Percent(percentage);
+    }
+
+    private void SetHealthBarPercent(float currentHealth, float maxHealth)
+    {
+        // formula: 1/max * current is 0-1 value. *100 to convert to %
+        float percentage = ((1 / maxHealth) * currentHealth) * 100;
+        Debug.Log("Percentage: " + percentage);
+        // set width as %
+        _healthBarFill.style.width = Length.Percent(percentage);
+    }
+
+
 }

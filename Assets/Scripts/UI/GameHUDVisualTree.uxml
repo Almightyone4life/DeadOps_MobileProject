@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="LoseMenuVisualTree" src="project://database/Assets/Scripts/UI/LoseMenuVisualTree.uxml?fileID=9197481963319205126&amp;guid=93c40b16eabe931479b39c44d22e953f&amp;type=3#LoseMenuVisualTree"/>
+    <ui:Template name="PlayerHUDVisualTree" src="project://database/Assets/Scripts/UI/PlayerHUDVisualTree.uxml?fileID=9197481963319205126&amp;guid=216622f5a15e0d144b13502b5d2bea7d&amp;type=3#PlayerHUDVisualTree"/>
+    <ui:Template name="WinMenuVisualTree" src="project://database/Assets/Scripts/UI/WinMenuVisualTree.uxml?fileID=9197481963319205126&amp;guid=a2eb54f4ffb5b4c44b2a2bce7e8ca064&amp;type=3#WinMenuVisualTree"/>
+    <ui:Instance template="LoseMenuVisualTree" name="LoseMenuVisualTree" style="flex-grow: 1; display: none; visibility: visible;"/>
+    <ui:Instance template="WinMenuVisualTree" enabled="true" focusable="false" picking-mode="Position" name="WinMenuVisualTree" style="visibility: visible; display: none; flex-grow: 1;"/>
+    <ui:Instance template="PlayerHUDVisualTree" name="PlayerHUDVisualTree" style="flex-grow: 1; display: flex;"/>
+</ui:UXML>
