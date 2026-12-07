@@ -5,7 +5,7 @@ public class Zombie : Unit
     [Header("Zombie Settings")]
     [SerializeField] private float _moveSpeed = 2f;
     [SerializeField] private int _pointsOnDeath = 100;
-
+    
     private Transform _player;
     private ZombieSpawner _zombieSpawner;
 
@@ -55,7 +55,8 @@ public class Zombie : Unit
         {
             hud.AddPoints(_pointsOnDeath);
         }
-        
+        AudioSource audioSource = AudioHelper.PlayClip2D(_dieSFX, .5f);
+        audioSource.pitch = UnityEngine.Random.Range(.5f, 1);
         Destroy(gameObject);
     }
 }

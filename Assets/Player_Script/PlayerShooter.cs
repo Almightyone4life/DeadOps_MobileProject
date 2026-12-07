@@ -7,6 +7,7 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] private Transform _firePoint;
     [SerializeField] private float _fireRate = 0.5f;
     [SerializeField] private float _shootRange = 15f;
+    [SerializeField] private AudioClip _shootSFX;
 
     private float _fireTimer;
 
@@ -63,5 +64,7 @@ public class PlayerShooter : MonoBehaviour
         );
 
         newBullet.Initialize(direction);
+        AudioSource audioSource = AudioHelper.PlayClip2D(_shootSFX, .08f);
+        audioSource.pitch = UnityEngine.Random.Range(.5f, 1);
     }
 }

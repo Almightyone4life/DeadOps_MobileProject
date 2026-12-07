@@ -6,6 +6,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _lifeTime = 3f;
 
+
     private Vector3 _direction;
 
     public void Initialize(Vector3 direction)
@@ -27,6 +28,7 @@ public class Bullet : MonoBehaviour
 
         if (zombie != null)
         {
+
             zombie.TakeDamage(_damage);
             Destroy(gameObject);
         }

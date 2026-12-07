@@ -256,5 +256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zombie
   _maxHealth: 100
-  _moveSpeed: 2
+  _hurtSFX: {fileID: 8300000, guid: a3898f2e75fcfb84fb30ee8b7718b0f2, type: 3}
+  _dieSFX: {fileID: 8300000, guid: 2e42162ec4f448d488ed449cd36d9573, type: 3}
+  _moveSpeed: 4
   _pointsOnDeath: 100

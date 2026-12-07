@@ -1234,7 +1234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _currentHealth: 100
   _healthMax: 100
-  _hurtSFX: {fileID: 8300000, guid: cb0c7e7b070565c4681b69f2d2818164, type: 3}
+  _hurtSFX: {fileID: 8300000, guid: 6a51ad6c99d57ce49bac0f7b599f20a6, type: 3}
   _deathSFX: {fileID: 0}
   _deathBurst: {fileID: 0}
   OnKilled:
@@ -1268,6 +1268,7 @@ MonoBehaviour:
   _firePoint: {fileID: 449617750}
   _fireRate: 0.5
   _shootRange: 15
+  _shootSFX: {fileID: 8300000, guid: 7a87a9e452454b44d8aeecbe04df45e3, type: 3}
 --- !u!1 &1119723385
 GameObject:
   m_ObjectHideFlags: 0

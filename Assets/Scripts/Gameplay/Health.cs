@@ -36,7 +36,7 @@ public class Health : MonoBehaviour
         _currentHealth -= amount;
         if (_hurtSFX != null)
         {
-            AudioSource audioSource = AudioHelper.PlayClip2D(_hurtSFX, 1);
+            AudioSource audioSource = AudioHelper.PlayClip2D(_hurtSFX, .4f);
             audioSource.pitch = UnityEngine.Random.Range(.5f, 1);
             OnHealthChanged.Invoke(_currentHealth, _healthMax);
         }
