@@ -17,5 +17,8 @@
         <ui:Label text="Score:" name="ScoreLabel" style="align-self: flex-start; font-size: 46px; color: rgb(255, 255, 255); margin-top: -70px; margin-left: 250px; padding-left: 2px;">
             <ui:Label text="0" name="ScoreNumLabel" style="align-self: flex-start; font-size: 46px; color: rgb(255, 255, 255); margin-top: 2px; margin-left: 80px; padding-left: 65px;"/>
         </ui:Label>
+        <ui:Label text="Zombies Alive:" name="ZombiesLabel" style="align-self: flex-end; font-size: 46px; color: rgb(255, 255, 255); margin-top: -70px; margin-left: 4px; padding-left: 2px; margin-right: 126px;">
+            <ui:Label text="0" name="ZombiesNumLabel" style="align-self: flex-end; font-size: 46px; color: rgb(255, 255, 255); margin-top: 2px; margin-left: 4px; padding-left: 335px; padding-top: -19px;"/>
+        </ui:Label>
     </ui:VisualElement>
 </ui:UXML>

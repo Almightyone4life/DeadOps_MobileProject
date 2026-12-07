@@ -56,6 +56,7 @@ public class GameHUDController : MonoBehaviour
         _elapsedTimeLabel = _playerHUDVisualTree.Q("ElapsedTimeLabel") as Label;
         _lvlLabel = _playerHUDVisualTree.Q("LvlLabel") as Label;
         _points = _playerHUDVisualTree.Q("ScoreNumLabel") as Label;
+        _currentZombCount = _playerHUDVisualTree.Q("ZombiesNumLabel") as Label;
         // get button sub objects
         _loseRetryButton = _loseMenuVisualTree.Q("RetryButton") as Button;
         _winRetryButton = _winMenuVisualTree.Q("RetryButton") as Button;
@@ -111,6 +112,7 @@ public class GameHUDController : MonoBehaviour
     public void UpdateZombieCount(int cur)
     {
         // Debug.Log("Zombies Alive: " + cur);
+        _currentZombCount.text = cur.ToString();
 
     }
 

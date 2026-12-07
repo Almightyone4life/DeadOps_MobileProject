@@ -64,7 +64,7 @@ public class ZombieSpawner : MonoBehaviour
 
     public void ZombieDied()
     {
-        _currentZombieCount = Mathf.Max(0, _currentZombieCount - 1);
+        _currentZombieCount--;
 
         UpdateHUD();
     }
