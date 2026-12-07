@@ -8,7 +8,7 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] private float _fireRate = 0.5f;
     [SerializeField] private float _shootRange = 15f;
     [SerializeField] private AudioClip _shootSFX;
-
+    [SerializeField] private ParticleSystem _shootVFX;
     private float _fireTimer;
 
     private void Update()
@@ -64,6 +64,7 @@ public class PlayerShooter : MonoBehaviour
         );
 
         newBullet.Initialize(direction);
+        Instantiate(_shootVFX, _firePoint.position, Quaternion.identity);
         AudioSource audioSource = AudioHelper.PlayClip2D(_shootSFX, .08f);
         audioSource.pitch = UnityEngine.Random.Range(.5f, 1);
     }

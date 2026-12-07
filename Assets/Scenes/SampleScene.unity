@@ -1269,6 +1269,7 @@ MonoBehaviour:
   _fireRate: 0.5
   _shootRange: 15
   _shootSFX: {fileID: 8300000, guid: 7a87a9e452454b44d8aeecbe04df45e3, type: 3}
+  _shootVFX: {fileID: 629275237862630101, guid: a3b7fc985f77f134896fda7e24a036ca, type: 3}
 --- !u!1 &1119723385
 GameObject:
   m_ObjectHideFlags: 0

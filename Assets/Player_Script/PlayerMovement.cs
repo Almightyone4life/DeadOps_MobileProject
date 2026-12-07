@@ -8,11 +8,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _moveSpeed = 5f;
     [SerializeField] private float _dragSensitivity = 0.005f;
 
-    
     private CharacterController _characterController;
 
     private Vector2 _startDragPosition;
     private Vector2 _currentPointerPosition;
+
+
 
     private bool _isDragging;
 
@@ -51,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 dragDirection =
             _currentPointerPosition - _startDragPosition;
 
+        FlipSprite(dragDirection.x);
+
         Vector2 movementInput = dragDirection * _dragSensitivity;
 
         movementInput = Vector2.ClampMagnitude(movementInput, 1f);
@@ -64,5 +67,15 @@ public class PlayerMovement : MonoBehaviour
         _characterController.Move(
             movement * _moveSpeed * Time.deltaTime
         );
+    }
+    private void FlipSprite(float horizontalDirection)
+    {
+        // Deadband stops rapid flipping when aligned vertically with the player
+        //if (Mathf.Abs(horizontalDirection) < FlipDeadband) return;
+
+        // Method B: Flip entire Transform (use this if weapons/hitboxes are child objects)
+        Vector3 scale = transform.localScale;
+        scale.x = horizontalDirection > 0f ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
     }
 }

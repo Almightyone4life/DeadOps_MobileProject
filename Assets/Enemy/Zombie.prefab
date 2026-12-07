@@ -260,3 +260,5 @@ MonoBehaviour:
   _dieSFX: {fileID: 8300000, guid: 2e42162ec4f448d488ed449cd36d9573, type: 3}
   _moveSpeed: 4
   _pointsOnDeath: 100
+  _deathVFX: {fileID: 629275237862630101, guid: 72e111b7eb6d5bf458109f1bbe8db42d, type: 3}
+  _sprite: {fileID: 8600480512619757115}
