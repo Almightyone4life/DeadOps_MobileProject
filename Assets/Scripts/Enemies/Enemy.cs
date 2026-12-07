@@ -4,19 +4,23 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float _moveSpeed = 1;
 
-    public Transform _target;
+    [SerializeField] private Transform _target;
     private PlayerCharacter _player;
-    private Rigidbody2D _rigidbody2D;
+    private Rigidbody _rigidbody;
     private Vector3 direction;
 
 
     public void Initialize(PlayerCharacter player)
     {
         _player = player;
+        if (_target == null)
+        {
+            _target = player.transform;
+        }
     }
     private void Awake()
     {
-        _rigidbody2D = GetComponent<Rigidbody2D>();
+        _rigidbody = GetComponent<Rigidbody>();
     }
 
     private void FixedUpdate()
@@ -25,8 +29,13 @@ public class Enemy : MonoBehaviour
     }
     private void MoveTowardsPlayer()
     {
-        direction = (_player.transform.position - transform.position).normalized;
-        _rigidbody2D.linearVelocity = new Vector2(direction.x, direction.y);
+        Vector3 direction = _target.position - transform.position;
+        direction.y = 0f;
+        direction.Normalize();
+
+        Vector3 newPosition = _rigidbody.position + direction * _moveSpeed * Time.fixedDeltaTime;
+
+        _rigidbody.MovePosition(newPosition);
     }
 
 }

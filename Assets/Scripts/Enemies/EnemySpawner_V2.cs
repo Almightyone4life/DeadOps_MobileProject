@@ -1,10 +1,11 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class EnemySpawner_V2 : MonoBehaviour
 {
-
-    public GameObject EnemyPrefab;
+    [SerializeField] private PlayerCharacter _playerCharacter;
+    public Enemy EnemyPrefab;
 
     public int minEnemiesPerBatch = 1;
 
@@ -33,7 +34,8 @@ public class EnemySpawner_V2 : MonoBehaviour
                 Vector2 spawnOffset = Random.insideUnitCircle * spawnRadius;
                 Vector2 spawnPosition = (Vector2)gameObject.transform.position * spawnOffset;
 
-                Instantiate(EnemyPrefab, spawnPosition, Quaternion.identity);
+                Enemy newEnemy = Instantiate(EnemyPrefab, spawnPosition, Quaternion.identity);
+                newEnemy.Initialize(_playerCharacter);
             }
         }
     }

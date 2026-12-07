@@ -908,7 +908,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d46f756e588fe439763e7070db0e0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner_V2
-  EnemyPrefab: {fileID: 4351320289887967732, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
+  _playerCharacter: {fileID: 1109309610}
+  EnemyPrefab: {fileID: 1696446723388203314, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
   minEnemiesPerBatch: 1
   maxEnemiesPerBatch: 3
   minSpawnInterval: 3
@@ -1490,7 +1491,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1944815973}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1809423388
+--- !u!1001 &1816300266
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1499,24 +1500,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1696446723388203314, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
-      propertyPath: _target
-      value: 
-      objectReference: {fileID: 1109309605}
+      propertyPath: _moveSpeed
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4351320289887967732, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 5805911322595322721, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.1362078
+      value: 3.86404
       objectReference: {fileID: 0}
     - target: {fileID: 5805911322595322721, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.13
+      value: 5.08496
       objectReference: {fileID: 0}
     - target: {fileID: 5805911322595322721, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.6743298
+      value: 0.9792
       objectReference: {fileID: 0}
     - target: {fileID: 5805911322595322721, guid: 04fbd78c9be64c540bb712cf9b6f02fc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1788,4 +1789,4 @@ SceneRoots:
   - {fileID: 1198301682}
   - {fileID: 1109309605}
   - {fileID: 989932863}
-  - {fileID: 1809423388}
+  - {fileID: 1816300266}
